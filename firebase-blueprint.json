@@ -1,0 +1,244 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public literary creator profile for Lafzon Ka Safar",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_]+$" },
+        "bio": { "type": "string", "minLength": 0, "maxLength": 5000 },
+        "avatarUrl": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "coverUrl": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "socialLinks": { "type": "object" },
+        "isVerified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "postsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "username", "isVerified", "status", "followersCount", "followingCount", "postsCount", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private user PII, privacy settings, and moderation lists",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "blockedUserIds": { "type": "array" },
+        "mutedUserIds": { "type": "array" },
+        "profileVisibility": { "type": "string", "enum": ["public", "followers"] },
+        "allowCommentsFrom": { "type": "string", "enum": ["everyone", "followers"] },
+        "showFollowersList": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "blockedUserIds", "mutedUserIds", "profileVisibility", "allowCommentsFrom", "showFollowersList", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique lowercase username reservation",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Published or draft shayari, poem, thought, quote, photo post, or notice",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_]+$" },
+        "authorAvatar": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "authorVerified": { "type": "boolean" },
+        "category": { "type": "string", "enum": ["Shayari", "Poetry", "Thoughts", "Quotes", "Photography", "Creative Posts", "Notices"] },
+        "title": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "content": { "type": "string", "minLength": 0, "maxLength": 50000 },
+        "language": { "type": "string", "enum": ["hi", "en", "mixed"] },
+        "mediaIds": { "type": "array" },
+        "isDraft": { "type": "boolean" },
+        "isNotice": { "type": "boolean" },
+        "noticeMeta": { "type": "object" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "savesCount": { "type": "integer" },
+        "isModeratedHidden": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorUsername", "authorVerified", "category", "title", "content", "language", "mediaIds", "isDraft", "isNotice", "likesCount", "commentsCount", "sharesCount", "savesCount", "isModeratedHidden", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment or reply on a post",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "authorAvatar": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "authorVerified": { "type": "boolean" },
+        "content": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "parentCommentId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "authorUsername", "authorVerified", "content", "parentCommentId", "likesCount", "createdAt", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Compressed image asset uploaded by user",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/png", "image/webp"] },
+        "dataUrl": { "type": "string", "minLength": 10, "maxLength": 450000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "mimeType", "dataUrl", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User social or system notification",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "actorUsername": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "actorAvatar": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "type": { "type": "string", "enum": ["follow", "like", "comment", "reply", "mention", "post", "announcement", "app_update", "admin_notice"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "postId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "actorName", "actorUsername", "type", "title", "message", "isRead", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report filed by user",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["post", "comment", "user", "notice"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "postId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "details": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Admin-controlled application branding, categories, and version config",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tagline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "logoUrl": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "primaryColor": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "categories": { "type": "array" },
+        "currentVersion": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "releaseNotes": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "updateRequired": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "tagline", "logoUrl", "primaryColor", "categories", "currentVersion", "updateRequired", "updatedAt"]
+    },
+    "AppAnnouncement": {
+      "title": "AppAnnouncement",
+      "description": "Global admin announcement or app update broadcast",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "kind": { "type": "string", "enum": ["announcement", "update"] },
+        "version": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "active": { "type": "boolean" },
+        "publishedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "kind", "active", "publishedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public user profiles"
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only PII and privacy preferences"
+    },
+    "/users/{userId}/saved/{postId}": {
+      "schema": { "type": "object" },
+      "description": "Owner-only bookmarked posts"
+    },
+    "/users/{userId}/followers/{followerId}": {
+      "schema": { "type": "object" },
+      "description": "Follower edge records"
+    },
+    "/users/{userId}/following/{targetId}": {
+      "schema": { "type": "object" },
+      "description": "Following edge records"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications"
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique username registry"
+    },
+    "/admins/{userId}": {
+      "schema": { "type": "object" },
+      "description": "Admin role documents"
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Creative writings, photos, and notices"
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "type": "object" },
+      "description": "Post like edge records"
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Post comments and replies"
+    },
+    "/posts/{postId}/comments/{commentId}/likes/{userId}": {
+      "schema": { "type": "object" },
+      "description": "Comment like edge records"
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Compressed image assets"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "User-submitted moderation reports"
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Application branding and version config"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/AppAnnouncement" },
+      "description": "Admin global announcements and update alerts"
+    }
+  }
+}

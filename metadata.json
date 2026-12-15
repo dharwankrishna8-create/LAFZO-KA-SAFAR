@@ -1,0 +1,6 @@
+{
+  "name": "लफ़्ज़ों का सफ़र (Lafzon Ka Safar)",
+  "description": "हर लफ़्ज़ की अपनी एक कहानी — A creative literary social platform for Shayari, Poetry, Thoughts, Photography, and Notice Board designs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
